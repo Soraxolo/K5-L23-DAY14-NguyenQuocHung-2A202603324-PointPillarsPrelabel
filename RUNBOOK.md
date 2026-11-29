@@ -22,7 +22,13 @@ của riêng tôi, không nằm trong danh sách file chấm điểm.
 | Bước 2: `pred_A.json` (22+19+27 = 68 box) + `png_A/` | xong |
 | Bước 3: task `D14-2A202603324-A` = http://localhost:8080/tasks/25, 68 cuboid pre-label | xong |
 | `cvat-sdk` hạ xuống **2.83.0** cho khớp server CVAT 2.83.0 (bản 2.84.0 in cảnh báo không tương thích), `pytest -q` vẫn 51 passed | xong |
-| Bước 4 (sửa tay 3 frame tập A trên CVAT) | **đang chờ bạn** |
+| Bước 4: sửa tay tập A xong (68 → 49 box: xóa 22 pre-label, tự vẽ thêm 3, 0 Track) | xong |
+| Bước 5: `ref_A.json` (s03f09=17, s04f32=10, s05f31=22). Chi phí cấu hình gốc trên tập A = **11.4** (xóa 23, thêm 4, sửa 1, khớp 45/68) | xong |
+| Bước 5b: commit `5b: dự đoán` = `c8e124d`, đã push trước khi có `sweep.csv` | xong |
+| Bước 6: `sweep.csv` 45 cấu hình, `best_config.json` = mặc định + `score_thr=0.3`, chi phí 9.7. Leave-one-out: cấu hình chọn trùng tối ưu ở cả 3 frame | xong |
+| Bước 8: `compare/*.jpg`, giảm **15%** (11.4 → 9.7) | xong |
+| Bước 7: `pred_B.json` 336 box / 12 frame bằng `best_config.json` | xong |
+| Bước 7 (đẩy task B lên CVAT + sửa 12 frame) | **đang chờ bạn** |
 
 ## 1. Ba biến phải đặt mỗi khi mở terminal mới
 

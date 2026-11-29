@@ -15,18 +15,27 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
-| Gốc | | | | |
-| `best_config.json` | | | | |
+| Gốc | 23 | 4 | 1 | 11.4 |
+| `best_config.json` | 14 | 5 | 1 | 9.7 |
 
-- Tham số đã đổi trong `best_config.json`: ...
-- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): ...
+- Tham số đã đổi trong `best_config.json`: `score_thr: 0.1 -> 0.3`. Các tham số khác giữ mặc định.
+- Sweep 45 cấu hình (`score_thr` × `min_points` × `voxel_size`, xem `sweep.csv`). Chi phí tốt nhất của từng `voxel_size`:
+  `0.08` → 48.5 (thêm 45) · `0.16` → 9.7 (thêm 5) · `0.32` → 46.4 (thêm 39). `min_points` 0 và 5 cho cùng chi phí 9.7, `min_points=10` lên 10.7.
+- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra):
+
+  ```
+  s03f09: cấu hình chọn {'score_thr': '0.3', 'min_points': '0', 'voxel_size': '0.16'} → 3.7 (tốt nhất có thể 3.7)
+  s04f32: cấu hình chọn {'score_thr': '0.3', 'min_points': '0', 'voxel_size': '0.16'} → 3.2 (tốt nhất có thể 3.2)
+  s05f31: cấu hình chọn {'score_thr': '0.3', 'min_points': '0', 'voxel_size': '0.16'} → 2.8 (tốt nhất có thể 2.8)
+  ```
+
 - Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_2A202603324/compare/<frame>.jpg)
+![so sánh](../../d14_2A202603324/compare/s03f09.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
+- `scripts/pp_compare.py` báo giảm **15%** công sửa trên tập A (11.4 → 9.7). Theo frame: s03f09 4.6 → 3.7; s04f32 4.0 → 3.2; s05f31 2.8 → 2.8.
 - Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
 
 ## 4. Tập B
