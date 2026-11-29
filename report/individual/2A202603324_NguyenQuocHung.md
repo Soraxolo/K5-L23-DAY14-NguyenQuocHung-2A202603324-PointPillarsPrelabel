@@ -29,7 +29,7 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
   s05f31: cấu hình chọn {'score_thr': '0.3', 'min_points': '0', 'voxel_size': '0.16'} → 2.8 (tốt nhất có thể 2.8)
   ```
 
-- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
+- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: không. tôi chọn vì không còn sự lựa chọn
 
 ## 3. Trước/sau (bước 8)
 
@@ -44,7 +44,9 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_2A202603324/frames_B.txt --co
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| | | | |
+| 190 | 8 | 5 | 67.5 |
+
+`pred_B.json` 336 box / 12 frame, `ref_B.json` 154 box, khớp 146. Số box theo lớp (pred → ref): Car 238 → 129, Cyclist 85 → 19, Pedestrian 13 → 3, Truck 0 → 2, Bus 0 → 1.
 
 - Loại box tốn công sửa nhất ở tập B: ...
 
