@@ -36,7 +36,7 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 ![so sánh](../../d14_2A202603324/compare/s03f09.jpg)
 
 - `scripts/pp_compare.py` báo giảm **15%** công sửa trên tập A (11.4 → 9.7). Theo frame: s03f09 4.6 → 3.7; s04f32 4.0 → 3.2; s05f31 2.8 → 2.8.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: sai, còn thiếu và sai nhiều box
 
 ## 4. Tập B
 
@@ -48,8 +48,8 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_2A202603324/frames_B.txt --co
 
 `pred_B.json` 336 box / 12 frame, `ref_B.json` 154 box, khớp 146. Số box theo lớp (pred → ref): Car 238 → 129, Cyclist 85 → 19, Pedestrian 13 → 3, Truck 0 → 2, Bus 0 → 1.
 
-- Loại box tốn công sửa nhất ở tập B: ...
+- Loại box tốn công sửa nhất ở tập B: box Car
 
 ## 5. Giới hạn
 
-- Nêu ít nhất 2 giới hạn (ví dụ: chỉ 3 frame tune; model KITTI không có Truck/Bus; chi phí là công thức, chưa phải thời gian sửa thật): ...
+- Nêu ít nhất 2 giới hạn (ví dụ: chỉ 3 frame tune; model KITTI không có Truck/Bus; chi phí là công thức, chưa phải thời gian sửa thật): model KITTI không có Truck/Bus, chỉ 3 frame tune
